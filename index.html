@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineRevive: Interactive Concept</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .tab-active {
+            background-color: #115e59;
+            color: #ffffff;
+            border-color: #115e59;
+        }
+        .tab-inactive {
+            background-color: #f0fdfa;
+            color: #134e4a;
+            border-color: #ccfbf1;
+        }
+        .step-card {
+            transition: all 0.3s ease-in-out;
+            border-left-width: 4px;
+        }
+        .flow-arrow {
+            content: '→';
+            font-size: 1.5rem;
+            color: #5eead4;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-teal-50/50 text-slate-800">
+
+    <main class="container mx-auto px-4 py-8 md:py-16">
+
+        <header class="text-center mb-16">
+            <h1 class="text-4xl md:text-6xl font-bold text-teal-900">CineRevive</h1>
+            <p class="mt-4 text-lg md:text-xl text-teal-800 max-w-3xl mx-auto">A seamless and secure in-app marketplace for reselling movie tickets. We connect fans, eliminate risk, and ensure every seat is filled.</p>
+        </header>
+
+        <section id="how-it-works" class="mb-20">
+            <h2 class="text-3xl font-bold text-center text-teal-900 mb-4">How It Works</h2>
+            <p class="text-center text-teal-800/90 mb-8 max-w-2xl mx-auto">CineRevive provides a simple, tailored experience whether you're selling a ticket you can't use or buying one for a sold-out show. Select a role below to see the hassle-free journey.</p>
+            
+            <div class="flex justify-center mb-8">
+                <div class="inline-flex rounded-lg shadow-sm" role="group">
+                    <button type="button" id="seller-tab" class="tab-button tab-active px-6 py-3 text-sm font-medium rounded-l-lg border">
+                        I'm a Seller
+                    </button>
+                    <button type="button" id="buyer-tab" class="tab-button tab-inactive px-6 py-3 text-sm font-medium rounded-r-lg border">
+                        I'm a Buyer
+                    </button>
+                </div>
+            </div>
+
+            <div id="journey-content">
+            </div>
+        </section>
+
+        <section id="trust-and-safety" class="bg-white rounded-2xl shadow-lg p-8 md:p-12 mb-20">
+            <h2 class="text-3xl font-bold text-center text-teal-900 mb-4">The Trust & Safety Core</h2>
+            <p class="text-center text-teal-800/90 mb-12 max-w-3xl mx-auto">Our security model is the heart of CineRevive. We use an automated escrow and ticket re-issuance system to guarantee 100% authenticity for buyers and secure payment for sellers. This diagram shows how it works.</p>
+            
+            <div class="grid md:grid-cols-3 gap-8 items-center text-center">
+                <div class="flex flex-col items-center">
+                    <div class="w-24 h-24 rounded-full bg-rose-100 flex items-center justify-center mb-3">
+                        <span class="text-4xl">👤</span>
+                    </div>
+                    <h3 class="font-bold text-rose-800">The Seller</h3>
+                    <p class="text-sm text-slate-600">Lists their ticket on the marketplace.</p>
+                </div>
+                
+                <div class="hidden md:block text-5xl font-light text-teal-400">→</div>
+
+                <div class="flex flex-col items-center md:hidden">
+                     <div class="text-4xl font-light text-teal-400">↓</div>
+                </div>
+
+                <div class="flex flex-col items-center">
+                    <div class="w-24 h-24 rounded-full bg-sky-100 flex items-center justify-center mb-3">
+                        <span class="text-4xl">👤</span>
+                    </div>
+                    <h3 class="font-bold text-sky-800">The Buyer</h3>
+                    <p class="text-sm text-slate-600">Finds and purchases the ticket.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-4 my-8 items-start">
+                <div class="hidden md:block"></div>
+                <div class="text-4xl font-light text-teal-400 text-center">↓</div>
+                <div class="hidden md:block"></div>
+                <div class="text-4xl font-light text-teal-400 text-center">↓</div>
+                <div class="hidden md:block"></div>
+            </div>
+
+            <div class="bg-teal-50 border-2 border-teal-200 rounded-xl p-6 text-center">
+                <h3 class="font-bold text-teal-900 text-xl mb-4">CineRevive Secure Platform</h3>
+                <div class="grid md:grid-cols-2 gap-x-8 gap-y-6">
+                    <div class="text-left p-4 bg-white rounded-lg shadow-sm">
+                        <p><strong class="text-sky-700">1. Payment to Escrow:</strong> Buyer pays the platform, not the seller. Money is held securely.</p>
+                    </div>
+                    <div class="text-left p-4 bg-white rounded-lg shadow-sm">
+                        <p><strong class="text-rose-700">2. Ticket Invalidation:</strong> Seller's original ticket QR code is instantly voided.</p>
+                    </div>
+                    <div class="text-left p-4 bg-white rounded-lg shadow-sm">
+                        <p><strong class="text-sky-700">3. Ticket Re-issuance:</strong> A brand new, authentic ticket is generated in the buyer's name.</p>
+                    </div>
+                    <div class="text-left p-4 bg-white rounded-lg shadow-sm">
+                        <p><strong class="text-rose-700">4. Payout to Seller:</strong> After the show, funds are automatically released to the seller.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="impact" class="mb-20">
+            <h2 class="text-3xl font-bold text-center text-teal-900 mb-4">Potential Platform Impact</h2>
+            <p class="text-center text-teal-800/90 mb-8 max-w-2xl mx-auto">By creating a trusted secondary market, CineRevive can significantly improve the experience for all users and increase efficiency for cinemas. This chart illustrates the projected benefits after one year of implementation.</p>
+            <div class="chart-container bg-white rounded-2xl shadow-lg p-4 md:p-6">
+                <canvas id="impactChart"></canvas>
+            </div>
+        </section>
+
+        <section id="features" class="mb-20">
+            <h2 class="text-3xl font-bold text-center text-teal-900 mb-4">Core Features & Monetization</h2>
+            <p class="text-center text-teal-800/90 mb-12 max-w-2xl mx-auto">Beyond the core transaction, several features make the platform seamless and fair, supported by a simple revenue model.</p>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <h3 class="font-bold text-lg mb-2 text-teal-900">Deep Integration</h3>
+                    <p class="text-slate-600 text-sm">A "Sell Ticket" button appears right in "My Bookings." Listing is automatic and error-free.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <h3 class="font-bold text-lg mb-2 text-teal-900">Fair & Controlled Pricing</h3>
+                    <p class="text-slate-600 text-sm">Sellers can't charge more than the original price, preventing scalping. Discounts are optional for a quick sale.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <h3 class="font-bold text-lg mb-2 text-teal-900">Marketplace Discovery</h3>
+                    <p class="text-slate-600 text-sm">A dedicated section to browse resale tickets, with clear labeling and filters for easy searching.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md md:col-span-2 lg:col-span-3">
+                     <h3 class="font-bold text-lg mb-2 text-teal-900">Monetization Model</h3>
+                     <p class="text-slate-600 text-sm">A small, transparent convenience fee (e.g., 5-10%) is added for the buyer at checkout. This fee covers the cost of the secure platform and guarantees the transaction's safety.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center text-sm text-slate-500 pt-8 border-t border-teal-200">
+            <p>&copy; 2025 CineRevive Concept. An interactive visualization.</p>
+        </footer>
+
+    </main>
+
+    <script>
+        const sellerTab = document.getElementById('seller-tab');
+        const buyerTab = document.getElementById('buyer-tab');
+        const journeyContent = document.getElementById('journey-content');
+
+        const sellerJourney = `
+            <div class="space-y-6 fade-in">
+                <div class="step-card bg-white p-6 rounded-xl shadow-sm border-l-teal-500">
+                    <h4 class="font-bold text-lg mb-2 text-teal-900">1. Navigate & List</h4>
+                    <p class="text-slate-600">Go to "My Bookings," select the ticket you can't use, and tap the "Sell Ticket" button.</p>
+                </div>
+                <div class="step-card bg-white p-6 rounded-xl shadow-sm border-l-teal-500">
+                    <h4 class="font-bold text-lg mb-2 text-teal-900">2. Confirm & Price</h4>
+                    <p class="text-slate-600">Verify the auto-filled movie details and set your selling price (at or below original cost).</p>
+                </div>
+                <div class="step-card bg-white p-6 rounded-xl shadow-sm border-l-teal-500">
+                    <h4 class="font-bold text-lg mb-2 text-teal-900">3. Get Notified</h4>
+                    <p class="text-slate-600">Your ticket is live! You'll receive a push notification the moment it's sold.</p>
+                </div>
+                <div class="step-card bg-white p-6 rounded-xl shadow-sm border-l-teal-500">
+                    <h4 class="font-bold text-lg mb-2 text-teal-900">4. Get Paid</h4>
+                    <p class="text-slate-600">Funds are automatically transferred to your account after the movie showtime has passed. Simple and secure.</p>
+                </div>
+            </div>
+        `;
+
+        const buyerJourney = `
+            <div class="space-y-6 fade-in">
+                <div class="step-card bg-white p-6 rounded-xl shadow-sm border-l-sky-500">
+                    <h4 class="font-bold text-lg mb-2 text-sky-900">1. Discover & Choose</h4>
+                    <p class="text-slate-600">Find resale tickets in the "CineRevive" section or directly on a movie's booking page, marked with a special icon.</p>
+                </div>
+                <div class="step-card bg-white p-6 rounded-xl shadow-sm border-l-sky-500">
+                    <h4 class="font-bold text-lg mb-2 text-sky-900">2. Review & Purchase</h4>
+                    <p class="text-slate-600">See the exact seat location and verified price. Pay securely through the app's trusted payment gateway.</p>
+                </div>
+                <div class="step-card bg-white p-6 rounded-xl shadow-sm border-l-sky-500">
+                    <h4 class="font-bold text-lg mb-2 text-sky-900">3. Receive Instantly</h4>
+                    <p class="text-slate-600">The seller's old ticket is voided, and a brand new, 100% authentic ticket under your name appears in your "My Bookings" immediately.</p>
+                </div>
+                <div class="step-card bg-white p-6 rounded-xl shadow-sm border-l-sky-500">
+                    <h4 class="font-bold text-lg mb-2 text-sky-900">4. Enjoy the Movie</h4>
+                    <p class="text-slate-600">Head to the theater with complete confidence. Your QR code is unique and guaranteed to work.</p>
+                </div>
+            </div>
+        `;
+
+        function setJourney(type) {
+            if (type === 'seller') {
+                sellerTab.classList.remove('tab-inactive');
+                sellerTab.classList.add('tab-active');
+                buyerTab.classList.remove('tab-active');
+                buyerTab.classList.add('tab-inactive');
+                journeyContent.innerHTML = sellerJourney;
+            } else {
+                buyerTab.classList.remove('tab-inactive');
+                buyerTab.classList.add('tab-active');
+                sellerTab.classList.remove('tab-active');
+                sellerTab.classList.add('tab-inactive');
+                journeyContent.innerHTML = buyerJourney;
+            }
+        }
+
+        sellerTab.addEventListener('click', () => setJourney('seller'));
+        buyerTab.addEventListener('click', () => setJourney('buyer'));
+
+        document.addEventListener('DOMContentLoaded', () => {
+            setJourney('seller');
+
+            const ctx = document.getElementById('impactChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Reduction in Ticket Fraud', 'Increase in Seat Occupancy', 'User Trust Score Increase'],
+                    datasets: [{
+                        label: 'Projected Improvement (%)',
+                        data: [99, 15, 85],
+                        backgroundColor: [
+                            'rgba(2, 132, 199, 0.6)',
+                            'rgba(13, 148, 136, 0.6)',
+                            'rgba(190, 24, 93, 0.6)'
+                        ],
+                        borderColor: [
+                            'rgba(2, 132, 199, 1)',
+                            'rgba(13, 148, 136, 1)',
+                            'rgba(190, 24, 93, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: {
+                                callback: function(value) {
+                                    return value + '%'
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.y !== null) {
+                                        label += context.parsed.y + '%';
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
